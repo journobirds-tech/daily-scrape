@@ -1,0 +1,15 @@
+name: Daily Media Scrape
+
+on:
+  schedule:
+    - cron: '0 17 * * *'  # Every day at 17:00 UTC
+  workflow_dispatch:  # Allows manual trigger
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Replit Scraper
+        run: |
+          curl -X GET "https://media-monitor-1.replit.app/scrape-now"
+          echo "Scrape triggered successfully!"
