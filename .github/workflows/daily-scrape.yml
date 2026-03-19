@@ -9,7 +9,18 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Replit Scraper
+      - name: Trigger scraper
         run: |
+          echo "Triggering scraper..."
           curl -X GET "https://media-monitor-1.replit.app/scrape-now"
-          echo "Scrape triggered successfully!"
+          echo "Scraper triggered!"
+          
+      - name: Keep Replit awake during scrape
+        run: |
+          echo "Keeping Replit awake for 5 minutes while scraper runs..."
+          for i in {1..10}; do
+            echo "Ping $i/10..."
+            sleep 30
+            curl -X GET "https://media-monitor-1.replit.app/health" || true
+          done
+          echo "Scrape should be complete!"
