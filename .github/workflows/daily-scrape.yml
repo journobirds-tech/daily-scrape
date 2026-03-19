@@ -2,25 +2,16 @@ name: Daily Media Scrape
 
 on:
   schedule:
-    - cron: '0 17 * * *'  # Every day at 17:00 UTC
-  workflow_dispatch:  # Allows manual trigger
+    - cron: '0 17 * * *'
+  workflow_dispatch:
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Trigger scraper
+      - name: Run scraper synchronously
         run: |
-          echo "Triggering scraper..."
-          curl -X GET "https://media-monitor-1.replit.app/scrape-now"
-          echo "Scraper triggered!"
-          
-      - name: Keep Replit awake during scrape
-        run: |
-          echo "Keeping Replit awake for 5 minutes while scraper runs..."
-          for i in {1..10}; do
-            echo "Ping $i/10..."
-            sleep 30
-            curl -X GET "https://media-monitor-1.replit.app/health" || true
-          done
-          echo "Scrape should be complete!"
+          echo "Starting scraper..."
+          curl -X GET "https://media-monitor-1.replit.app/scrape-now-sync" --max-time 600
+          echo "Scrape completed!"
